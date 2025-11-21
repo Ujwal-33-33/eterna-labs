@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Execution Engine - Eternal Labs</title>
+    <meta name="description" content="Real-time DEX order execution dashboard with smart routing between Raydium and Meteora">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">⚡</div>
+                    <h1>Eternal Labs<span class="accent">.</span></h1>
+                </div>
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    <span>Live</span>
+                </div>
+            </div>
+            <p class="subtitle">High-Performance Order Execution Engine</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Order Form Card -->
+            <section class="card order-card">
+                <div class="card-header">
+                    <h2>New Market Order</h2>
+                    <p class="card-description">Execute orders with smart DEX routing</p>
+                </div>
+                
+                <form id="orderForm" class="order-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tokenIn">From Token</label>
+                            <div class="token-input">
+                                <select id="tokenIn" required>
+                                    <option value="SOL">SOL</option>
+                                    <option value="USDC">USDC</option>
+                                    <option value="USDT">USDT</option>
+                                    <option value="RAY">RAY</option>
+                                    <option value="MNDE">MNDE</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="swap-icon">⇄</div>
+                        
+                        <div class="form-group">
+                            <label for="tokenOut">To Token</label>
+                            <div class="token-input">
+                                <select id="tokenOut" required>
+                                    <option value="USDC">USDC</option>
+                                    <option value="SOL">SOL</option>
+                                    <option value="USDT">USDT</option>
+                                    <option value="RAY">RAY</option>
+                                    <option value="MNDE">MNDE</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="amount">Amount</label>
+                            <input type="number" id="amount" step="0.01" min="0.01" placeholder="0.00" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="side">Side</label>
+                            <select id="side" required>
+                                <option value="BUY">BUY</option>
+                                <option value="SELL">SELL</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <span class="btn-text">Execute Order</span>
+                        <span class="btn-loader"></span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Active Order Status -->
+            <section class="card status-card" id="statusCard" style="display: none;">
+                <div class="card-header">
+                    <h2>Order Status</h2>
+                    <div class="order-id">Order ID: <span id="currentOrderId"></span></div>
+                </div>
+
+                <!-- Status Timeline -->
+                <div class="status-timeline">
+                    <div class="timeline-step" data-status="PENDING">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-label">Pending</div>
+                            <div class="timeline-time" id="time-pending"></div>
+                        </div>
+                    </div>
+                    <div class="timeline-step" data-status="ROUTING">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-label">Routing</div>
+                            <div class="timeline-time" id="time-routing"></div>
+                        </div>
+                    </div>
+                    <div class="timeline-step" data-status="ROUTING_COMPLETE">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-label">Route Found</div>
+                            <div class="timeline-time" id="time-routing-complete"></div>
+                        </div>
+                    </div>
+                    <div class="timeline-step" data-status="BUILDING">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-label">Building Tx</div>
+                            <div class="timeline-time" id="time-building"></div>
+                        </div>
+                    </div>
+                    <div class="timeline-step" data-status="SUBMITTED">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-label">Submitted</div>
+                            <div class="timeline-time" id="time-submitted"></div>
+                        </div>
+                    </div>
+                    <div class="timeline-step" data-status="CONFIRMED">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-label">Confirmed</div>
+                            <div class="timeline-time" id="time-confirmed"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quote Details -->
+                <div class="quote-details" id="quoteDetails" style="display: none;">
+                    <h3>Routing Details</h3>
+                    <div class="quote-grid">
+                        <div class="quote-item">
+                            <span class="quote-label">DEX</span>
+                            <span class="quote-value" id="quoteDex"></span>
+                        </div>
+                        <div class="quote-item">
+                            <span class="quote-label">Price</span>
+                            <span class="quote-value" id="quotePrice"></span>
+                        </div>
+                        <div class="quote-item">
+                            <span class="quote-label">Fee</span>
+                            <span class="quote-value" id="quoteFee"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Execution Details -->
+                <div class="execution-details" id="executionDetails" style="display: none;">
+                    <h3>Execution Details</h3>
+                    <div class="execution-grid">
+                        <div class="execution-item">
+                            <span class="execution-label">Transaction Hash</span>
+                            <span class="execution-value" id="txHash"></span>
+                        </div>
+                        <div class="execution-item">
+                            <span class="execution-label">Executed Price</span>
+                            <span class="execution-value" id="executedPrice"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Display -->
+                <div class="error-display" id="errorDisplay" style="display: none;">
+                    <div class="error-icon">⚠️</div>
+                    <div class="error-message" id="errorMessage"></div>
+                </div>
+            </section>
+
+            <!-- Order History -->
+            <section class="card history-card">
+                <div class="card-header">
+                    <h2>Recent Orders</h2>
+                    <button class="btn-clear" id="clearHistory">Clear</button>
+                </div>
+                
+                <div class="order-history" id="orderHistory">
+                    <div class="empty-state">
+                        <div class="empty-icon">📋</div>
+                        <p>No orders yet</p>
+                        <span>Submit your first order to get started</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with ❤️ for Eternal Labs</p>
+            <div class="footer-links">
+                <a href="https://github.com" target="_blank">GitHub</a>
+                <a href="#" id="apiDocs">API Docs</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
