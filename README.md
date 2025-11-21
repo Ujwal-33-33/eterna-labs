@@ -61,11 +61,12 @@ A high-performance backend order execution engine that processes **Market Orders
 └──────────────────────────────┘
 ```
 
-##  Quick Start
+## Quick Start
 
 ### Prerequisites
 - Node.js (v18+)
-- Docker & Docker Compose (for Redis & PostgreSQL)
+- PostgreSQL (running locally on port 5432)
+- Redis (running locally on port 6379)
 - npm or yarn
 
 ### Installation
@@ -81,18 +82,12 @@ cd eternal_labs
 npm install
 ```
 
-3. **Start infrastructure services**
+3. **Setup database**
 ```bash
-docker compose up -d
+npm run db:init
 ```
 
-4. **Setup database**
-```bash
-npm run db:push
-npm run db:generate
-```
-
-5. **Start the server**
+4. **Start the server**
 ```bash
 npm run dev
 ```
@@ -222,11 +217,13 @@ eternal_labs/
 │   ├── app.ts                 # Fastify app setup
 │   ├── server.ts              # Entry point
 │   ├── config/
-│   │   └── redis.ts           # Redis connection
+│   │   ├── db.ts              # PostgreSQL connection
+│   │   ├── redis.ts           # Redis connection
+│   │   └── solana.ts          # Solana devnet config
 │   ├── routes/
 │   │   └── orders.ts          # Order API routes
 │   └── services/
-│       ├── dexRouter.ts       # Mock DEX router
+│       ├── dexRouter.ts       # DEX router (devnet/mock)
 │       ├── queue.ts           # BullMQ worker & queue
 │       └── websocket.ts       # WebSocket handler
 ├── tests/
@@ -235,10 +232,8 @@ eternal_labs/
 │   ├── dexRouter.test.ts
 │   └── queue.test.ts
 ├── scripts/
-│   └── demo.ts                # Demo script
-├── prisma/
-│   └── schema.prisma          # Database schema
-├── docker-compose.yml         # Redis & PostgreSQL
+│   ├── demo.ts                # Demo script
+│   └── init-db.ts             # Database initialization
 ├── postman_collection.json    # API collection
 └── README.md
 ```
