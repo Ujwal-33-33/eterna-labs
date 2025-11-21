@@ -2,7 +2,7 @@
 
 A high-performance backend order execution engine that processes **Market Orders** with DEX routing between Raydium and Meteora, featuring real-time WebSocket status updates and concurrent order processing.
 
-## 🎯 Features
+##  Features
 
 - **Market Order Execution**: Immediate execution at the best available price
 - **Smart DEX Routing**: Automatically compares Raydium and Meteora prices and routes to the best venue
@@ -12,7 +12,7 @@ A high-performance backend order execution engine that processes **Market Orders
 - **Rate Limiting**: Processes up to 100 orders/minute
 - **Persistent Storage**: PostgreSQL for order history and audit trails
 
-## 🏗️ Architecture
+##  Architecture
 
 ### Tech Stack
 - **Runtime**: Node.js + TypeScript
@@ -61,7 +61,7 @@ A high-performance backend order execution engine that processes **Market Orders
 └──────────────────────────────┘
 ```
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Prerequisites
 - Node.js (v18+)
@@ -99,7 +99,7 @@ npm run dev
 
 The server will be running at `http://localhost:3000`
 
-## 📡 API Usage
+##  API Usage
 
 ### Submit an Order
 
@@ -148,7 +148,7 @@ Connect to: `ws://localhost:3000/api/orders/ws?orderId=<ORDER_ID>`
 { "orderId": "...", "status": "FAILED", "error": "error message" }
 ```
 
-## 🧪 Testing
+##  Testing
 
 Run all tests:
 ```bash
@@ -167,7 +167,7 @@ Total: **10+ unit and integration tests**
 
 Import `postman_collection.json` into Postman or Insomnia for quick API testing.
 
-## 🎬 Demo
+##  Demo
 
 Run the demo script to simulate 5 concurrent orders:
 ```bash
@@ -180,7 +180,7 @@ This will:
 3. Display real-time status updates
 4. Show DEX routing decisions in console
 
-## 🤔 Design Decisions
+##  Design Decisions
 
 ### Why Market Orders?
 
@@ -214,7 +214,7 @@ The mock DEX router simulates:
 - Price variance between DEXs (~2-5%)
 - Realistic execution flow
 
-## 📦 Project Structure
+##  Project Structure
 
 ```
 eternal_labs/
@@ -243,7 +243,7 @@ eternal_labs/
 └── README.md
 ```
 
-## 🔧 Configuration
+##  Configuration
 
 Environment variables (`.env`):
 ```env
@@ -253,14 +253,14 @@ REDIS_HOST="localhost"
 REDIS_PORT=6379
 ```
 
-## 📊 Performance
+##  Performance
 
 - **Concurrency**: 10 concurrent orders
 - **Throughput**: 100 orders/minute
 - **Retry Strategy**: Exponential backoff (1s, 2s, 4s)
 - **Max Retries**: 3 attempts
 
-## 🚢 Deployment
+##  Deployment
 
 The application is ready for deployment to platforms like:
 - **Render** (recommended for Node.js apps)
@@ -273,15 +273,15 @@ Make sure to:
 2. Run database migrations
 3. Configure CORS if needed for frontend integration
 
-## 📝 License
+##  License
 
 ISC
 
-## 🤝 Contributing
+##  Contributing
 
 Contributions welcome! Please feel free to submit a Pull Request.
 
 ---
 
-**Built with** ❤️ **for Eternal Labs**
+**Built with**  **for Eternal Labs**
 

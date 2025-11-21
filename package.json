@@ -7,7 +7,6 @@
     "dev": "nodemon --exec ts-node src/server.ts",
     "start": "ts-node src/server.ts",
     "build": "tsc",
-    "test": "ts-node --test tests/**/*.test.ts",
     "db:init": "ts-node scripts/init-db.ts",
     "demo": "ts-node scripts/demo.ts"
   },

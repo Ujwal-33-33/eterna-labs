@@ -5,9 +5,9 @@ This guide will help you set up the Order Execution Engine to use real Raydium a
 ## Current Status
 
 The system is configured with **AUTO mode** which:
-- ✅ Attempts to fetch real quotes from Raydium and Meteora on Solana devnet
-- ✅ Falls back to mock implementation if devnet is unavailable or errors occur
-- ✅ Provides a seamless experience regardless of devnet status
+-  Attempts to fetch real quotes from Raydium and Meteora on Solana devnet
+-  Falls back to mock implementation if devnet is unavailable or errors occur
+-  Provides a seamless experience regardless of devnet status
 
 ## Operational Modes
 
@@ -253,7 +253,7 @@ solana airdrop 2 --url devnet
 
 ## Current Implementation Status
 
-### ✅ Implemented
+###  Implemented
 - [x] Multi-mode support (DEVNET, MOCK, AUTO)
 - [x] Real quote fetching from Raydium devnet
 - [x] Real quote fetching from Meteora devnet
@@ -262,12 +262,12 @@ solana airdrop 2 --url devnet
 - [x] Transaction simulation
 - [x] Comprehensive error handling
 
-### 🚧 Simulated (Fallback Behavior)
+###  Simulated (Fallback Behavior)
 - Swap execution (simulated, requires funded wallet for real execution)
 - Transaction confirmation
 - Final execution price calculation
 
-### 📋 To Enable Real Swaps
+###  To Enable Real Swaps
 1. Fund devnet wallet with SOL
 2. Integrate full Raydium SDK v2 transaction building
 3. Integrate full Meteora DLMM SDK transaction building
@@ -286,9 +286,9 @@ DEX_MODE=auto
 # No SOLANA_PRIVATE_KEY
 
 # Result:
-# ✅ Fetches real devnet quotes
-# ✅ Falls back to mock execution
-# ✅ Order completes successfully
+#  Fetches real devnet quotes
+#  Falls back to mock execution
+#  Order completes successfully
 ```
 
 ### Scenario 2: Auto Mode with Funded Wallet
@@ -299,9 +299,9 @@ DEX_MODE=auto
 SOLANA_PRIVATE_KEY=<funded_wallet_key>
 
 # Result:
-# ✅ Fetches real devnet quotes
-# ✅ Executes real devnet swap
-# ✅ Returns real transaction hash
+#  Fetches real devnet quotes
+#  Executes real devnet swap
+#  Returns real transaction hash
 ```
 
 ### Scenario 3: Mock Mode Only
@@ -311,9 +311,9 @@ SOLANA_PRIVATE_KEY=<funded_wallet_key>
 DEX_MODE=mock
 
 # Result:
-# ✅ Uses mock quotes (no network calls)
-# ✅ Fast execution
-# ✅ Predictable for testing
+#  Uses mock quotes (no network calls)
+#  Fast execution
+#  Predictable for testing
 ```
 
 ---
