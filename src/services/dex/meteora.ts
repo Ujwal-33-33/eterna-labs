@@ -1,11 +1,5 @@
 import { connection, getWalletKeypair, getTokenMint } from '../../config/solana';
-
-interface Quote {
-    dex: string;
-    price: number;
-    fee: number;
-    poolAddress?: string;
-}
+import type { Quote, SwapResult } from '../../types';
 
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -36,7 +30,7 @@ export class MeteoraDEX {
         amount: number,
         quote: Quote,
         orderId: string
-    ): Promise<{ txHash: string; executedPrice: number }> {
+    ): Promise<SwapResult> {
         const wallet = getWalletKeypair();
         const balance = await connection.getBalance(wallet.publicKey);
 

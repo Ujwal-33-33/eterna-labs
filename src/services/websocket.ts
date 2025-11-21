@@ -22,11 +22,6 @@ class WebSocketService {
             ws.socket.send(JSON.stringify({ orderId, status, ...data }));
         }
     }
-
-    // deleteClient(orderId:string,ws:WebSocket){
-    //     this.clients.delete(orderId);
-
-    // }
 }
 
 export const webSocketService = new WebSocketService();

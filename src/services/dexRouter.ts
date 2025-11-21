@@ -1,6 +1,7 @@
 import { raydiumDEX } from './dex/raydium';
 import { meteoraDEX } from './dex/meteora';
 import { checkWalletBalance } from '../config/solana';
+import type { Quote, SwapResult } from '../types';
 
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -8,13 +9,6 @@ export enum RouterMode {
     DEVNET = 'devnet',
     MOCK = 'mock',
     AUTO = 'auto'
-}
-
-interface Quote {
-    dex: string;
-    price: number;
-    fee: number;
-    poolAddress?: string;
 }
 
 class MockDexRouter {
@@ -39,7 +33,7 @@ class MockDexRouter {
         };
     }
 
-    async executeSwap(dex: string, orderId: string): Promise<{ txHash: string; executedPrice: number }> {
+    async executeSwap(dex: string, orderId: string): Promise<SwapResult> {
         await delay(2000 + Math.random() * 1000);
         return {
             txHash: `mock_tx_${Math.random().toString(36).slice(2, 8)}`,
@@ -114,7 +108,7 @@ export class DexRouter {
         tokenIn?: string,
         tokenOut?: string,
         amount?: number
-    ): Promise<{ txHash: string; executedPrice: number }> {
+    ): Promise<SwapResult> {
         if (this.mode === RouterMode.MOCK) {
             return this.mockRouter.executeSwap(dex, orderId);
         }
